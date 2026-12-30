@@ -1,0 +1,53 @@
+name: fetch-assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download real storefront photos and self-hosted fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/img assets/fonts
+          while read -r name id; do
+            [ -z "$name" ] && continue
+            curl -fsSL --retry 3 --max-time 60 -o "assets/img/${name}.jpg" "https://wsrv.nl/?url=static-production.bakesy.app/${id}"
+          done <<'EOF'
+          logo bi7ynuwbpw3x0j2fsz9i65q765md
+          header atrym6v1c2594knimki25prp7xa7
+          cookie-cake-12in d4d2hog2kc9c760k28qb0p56n6kj
+          book-cake o844onke6he5ambqqwsaz38srfwr
+          tier-cake-3 iarla2rk1odcl51lf2ki7w8gh43c
+          vintage-heart ld1kcenrnsk8io81lfcu3vhs4uby
+          bento-boxes kvc1gf7tgfdgm2anhxq44xe65tje
+          number-letter-cookie-cake s3tqgdxfzi03xzc3yrq3u752gamy
+          pull-apart-cake l7pbqatve9qblxrh0ag3oskrao9b
+          barrel-cake-fillable pgi4gbn0fvjt778d739f7x9krngc
+          biscoff-cupcakes y38ehiev33tu18956yc9q2n8k1yw
+          cake-pops onaxhixci4z75rvu7ze8mcedud8f
+          cinnamon-rolls g83njx5abrjg356yuz1uik4rntbb
+          printed-crackers 32t21bq5jk2y4ot17n7oympyx9tn
+          piped-sugar-cookies rp2jixl74uph34p8fexztmxvzemo
+          EOF
+          curl -fsSL --retry 3 -o assets/fonts/archivo-black.woff2 "https://fonts.gstatic.com/s/archivoblack/v23/HTxqL289NzCGg4MzN6KJ7eW6CYyF_g.woff2"
+          curl -fsSL --retry 3 -o assets/fonts/caveat-600.woff2 "https://fonts.gstatic.com/s/caveat/v23/WnznHAc5bAfYB2QRah7pcpNvOx-pjSx6eIWpYQ.woff2"
+          curl -fsSL --retry 3 -o assets/fonts/dm-sans.woff2 "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2"
+          file assets/img/*.jpg assets/fonts/*.woff2
+          test "$(ls assets/img/*.jpg | wc -l)" -eq 15
+
+      - name: Commit assets
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git commit -m "Add real storefront photos and self-hosted fonts"
+          git push
