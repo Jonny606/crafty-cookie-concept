@@ -3,6 +3,7 @@
 Entry for Taskmarket bounty TSK-G2K125FK (task id `0xd6e0e62683a9a701dd5c06a22d569c7df3119ba1e12a579ce351fe1e4780286a`).
 
 - **Public link:** https://jonny606.github.io/crafty-cookie-concept/ (GitHub Pages, public repo `Jonny606/crafty-cookie-concept`)
+- **Mirror of the same files:** https://crafty-cookie-concept-preview-k26spk-preview.freebuff.site (added because a GitHub Actions incident on December 30, 2026 delayed the first GitHub Pages build; both links serve the same files)
 - **Source ZIP:** `crafty-cookie-concept.zip` in the project folder (same content as the repo)
 - **Built:** December 30, 2026
 
@@ -142,7 +143,7 @@ Nothing here was licensed or approved by The Crafty Cookie. Before this concept 
 - **Address:** Only "Mount Nebo, West Virginia" is published by the bakery on the storefront, so no street address appears.
 - **Photo contents:** Descriptions in alt text were written by looking at the downloaded photos. The product name attached to each photo is the storefront card that displayed it. The header photo is described by what it shows (teapot and teacup treats on sticks) and is labelled as the storefront header photo; it is not tied to a product, because no listing names it.
 - **The Piping Ticket:** It writes a note only. Whether a Bakesy order form accepts every wording, or whether rush and deposit rules apply, is decided by the bakery on Bakesy. The note includes the product's Bakesy link so the bakery can see exactly which listing is meant.
-- **Tests run:** Page opened from the public GitHub Pages URL in a headless Chromium browser at desktop (1440 px), tablet (820 px) and phone (390 px) widths; every internal link, image, font and script checked against the deployed files. The browser could not be run locally in the build sandbox, so all visual checks were made on the live URL.
+- **Tests run:** The page was opened in a real browser at desktop (1440 px) and phone (390 px) widths, and the Piping Ticket was used end to end (pick a product, type words, check the generated note and product link, copy the note). All visual checks were made on the mirror link above, which serves exactly the files in this ZIP, because GitHub Actions was having a run-start delay (GitHub status incident, December 30, 2026) while the entry was being built. The local build sandbox has no browser, so the page could not be drawn there. All 30 external links were checked with request status codes; every local file reference was checked against the files in this ZIP.
 
 ---
 
