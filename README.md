@@ -6,6 +6,8 @@ This is not the bakery's real website. It is an unofficial concept built for a d
 
 **Live demo:** https://jonny606.github.io/crafty-cookie-concept/
 
+**Mirror of the same files:** https://crafty-cookie-concept-preview-k26spk-preview.freebuff.site
+
 ## What is in this folder
 
 ```
